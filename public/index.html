@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Homeostat</title>
+<meta name="description" content="A deployment system that ships, watches and rolls back its own releases.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <h1>Homeostat</h1>
+  <p class="lede">Ship a release and watch the system decide for itself whether it stays. It widens traffic while the release is healthy and rolls it back the moment it isn't.</p>
+</header>
+
+<main>
+  <section class="stage" aria-label="Live deployment">
+    <div class="versions">
+      <div class="ver stable"><span class="vname" id="stableName">v1.0.0</span><span class="vrole">Stable</span></div>
+      <div class="split" role="img" aria-label="Traffic split between stable and canary">
+        <div class="bar"><i id="canaryFill" style="width:0%"></i></div>
+        <div class="pct"><span id="canaryPct">0%</span> of traffic on the new release</div>
+      </div>
+      <div class="ver canary" id="canaryBox"><span class="vname" id="canaryName">no release</span><span class="vrole" id="canaryRole">Idle</span></div>
+    </div>
+
+    <div class="verdict" id="verdict" data-state="steady" aria-live="polite">
+      <strong id="verdictAction">Steady</strong>
+      <span id="verdictReason">Production is within its targets.</span>
+    </div>
+
+    <div class="meters">
+      <div class="meter"><span class="mlabel">Success rate</span><span class="mval" id="mSuccess">100%</span><span class="mtarget">target 99% or higher</span></div>
+      <div class="meter"><span class="mlabel">Slowest 5% of requests</span><span class="mval" id="mP95">0 ms</span><span class="mtarget">target under 800 ms</span></div>
+      <div class="meter"><span class="mlabel">Requests judged</span><span class="mval" id="mN">0</span><span class="mtarget">needs 20 before it decides</span></div>
+    </div>
+
+    <canvas id="chart" height="150" aria-label="Latency of recent requests"></canvas>
+  </section>
+
+  <aside class="side">
+    <h2>Ship a release</h2>
+    <div class="buttons">
+      <button data-kind="good">Ship a healthy release</button>
+      <button data-kind="slow">Ship a slow release</button>
+      <button data-kind="broken">Ship a failing release</button>
+    </div>
+    <label class="speed">Speed <input type="range" id="speed" min="1" max="6" value="3"></label>
+    <h2>What it decided</h2>
+    <ol class="log" id="log"><li class="empty">Nothing yet. Ship a release to start.</li></ol>
+  </aside>
+</main>
+
+<footer>
+  <p>The simulator runs the same <code>policy.js</code> that the GitHub Actions pipeline uses before promoting to production.</p>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

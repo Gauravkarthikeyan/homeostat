@@ -1,0 +1,13 @@
+{
+  "name": "homeostat",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Autonomic software updating & deployment system built on the MAPE-K control loop",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "lint": "node scripts/lint.js",
+    "controller": "node controller/index.js"
+  }
+}
