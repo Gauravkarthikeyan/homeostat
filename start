@@ -14,15 +14,14 @@ cleanup() {
 }
 trap cleanup EXIT INT TERM
 
-echo "Waiting for admin server on port $PORT…"
+echo "Waiting for admin server on port ${PORT}..."
 for _ in $(seq 1 50); do
-  if curl -sf "http://localhost:$PORT/admin.html" > /dev/null 2>&1; then
+  if curl -sf "http://localhost:${PORT}/admin.html" > /dev/null 2>&1; then
     break
   fi
   sleep 0.2
 done
 
-open "http://localhost:$PORT/admin.html"
-echo "Admin page opened at http://localhost:$PORT/admin.html — press Ctrl+C to stop the server."
-
+open "http://localhost:${PORT}/admin.html"
+echo "Admin page opened at http://localhost:${PORT}/admin.html -- press Ctrl+C to stop the server."
 wait "$SERVER_PID"
