@@ -4,5 +4,8 @@
   "private": true,
   "description": "A tiny client-side shop with an admin page that publishes new products straight to GitHub, deployed to GitHub Pages.",
   "type": "module",
-  "engines": { "node": ">=20" }
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "admin": "node scripts/admin-server.js"
+  }
 }

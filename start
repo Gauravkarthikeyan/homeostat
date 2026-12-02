@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# One command to run the Pocket Shop admin demo:
+# starts the local admin server, waits for it, then opens the admin page.
+set -euo pipefail
+
+PORT="${PORT:-5173}"
+cd "$(dirname "$0")"
+
+node scripts/admin-server.js &
+SERVER_PID=$!
+
+cleanup() {
+  kill "$SERVER_PID" 2>/dev/null || true
+}
+trap cleanup EXIT INT TERM
+
+echo "Waiting for admin server on port $PORT…"
+for _ in $(seq 1 50); do
+  if curl -sf "http://localhost:$PORT/admin.html" > /dev/null 2>&1; then
+    break
+  fi
+  sleep 0.2
+done
+
+open "http://localhost:$PORT/admin.html"
+echo "Admin page opened at http://localhost:$PORT/admin.html — press Ctrl+C to stop the server."
+
+wait "$SERVER_PID"
