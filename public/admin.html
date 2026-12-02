@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pocket Shop — Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=JetBrains+Mono:wght@400;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>Pocket Shop — Admin</h1>
+    <nav>
+      <a href="index.html">Back to shop</a>
+    </nav>
+  </header>
+
+  <main class="admin-main">
+    <form id="product-form" class="admin-form">
+      <label>
+        Name
+        <input type="text" id="product-name" required placeholder="e.g. Sticker Pack" />
+      </label>
+      <label>
+        Price (USD)
+        <input type="number" id="product-price" required min="0" step="0.01" placeholder="e.g. 4.99" />
+      </label>
+      <label>
+        Emoji / icon
+        <input type="text" id="product-emoji" required placeholder="e.g. 🏷️" maxlength="4" />
+      </label>
+      <button type="submit">Publish</button>
+      <p id="admin-status" class="admin-status"></p>
+    </form>
+  </main>
+
+  <script src="admin.js"></script>
+</body>
+</html>

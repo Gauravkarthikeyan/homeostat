@@ -1,0 +1,8 @@
+[
+  { "id": 1, "name": "Coffee Mug", "price": 12.5, "emoji": "☕" },
+  { "id": 2, "name": "Notebook", "price": 6.0, "emoji": "📓" },
+  { "id": 3, "name": "Desk Lamp", "price": 24.99, "emoji": "💡" },
+  { "id": 4, "name": "Headphones", "price": 45.0, "emoji": "🎧" },
+  { "id": 5, "name": "Backpack", "price": 38.75, "emoji": "🎒" },
+  { "id": 6, "name": "Water Bottle", "price": 15.0, "emoji": "🧴" }
+]

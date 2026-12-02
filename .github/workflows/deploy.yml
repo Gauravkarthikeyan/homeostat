@@ -1,38 +1,46 @@
-# Autonomic pipeline: preview deploy -> health gate -> promote -> verify -> auto-rollback.
 name: Deploy
+
 on:
   push:
     branches: [main]
-concurrency: { group: deploy, cancel-in-progress: false }
-env:
-  VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
-  VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
 jobs:
-  deploy:
+  check:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
-      - run: npm run lint && npm test
-      - run: npm i -g vercel@latest
-      - name: Deploy preview (not yet live)
-        id: preview
+      - name: Validate products.json
+        run: node -e "JSON.parse(require('fs').readFileSync('public/products.json', 'utf8')); console.log('products.json OK')"
+      - name: Syntax-check JS files
         run: |
-          vercel pull --yes --environment=production --token=${{ secrets.VERCEL_TOKEN }}
-          vercel build --prod --token=${{ secrets.VERCEL_TOKEN }}
-          echo "url=$(vercel deploy --prebuilt --prod --skip-domain --token=${{ secrets.VERCEL_TOKEN }})" >> "$GITHUB_OUTPUT"
-      - name: Gate - judge the new release before it gets traffic
-        run: node controller/index.js "${{ steps.preview.outputs.url }}" 30
-      - name: Promote to production
-        run: vercel promote "${{ steps.preview.outputs.url }}" --yes --token=${{ secrets.VERCEL_TOKEN }}
-      - name: Verify production, roll back on breach
-        run: |
-          node controller/index.js "${{ secrets.PROD_URL }}" 30 || {
-            echo "::error::Production breached its targets, rolling back"
-            vercel rollback --yes --token=${{ secrets.VERCEL_TOKEN }}
-            exit 1
-          }
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with: { name: controller-report, path: controller-report.json, if-no-files-found: ignore }
+          for f in $(find public -name '*.js'); do
+            echo "checking $f"
+            node --check "$f"
+          done
+
+  deploy:
+    needs: check
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+      - id: deployment
+        uses: actions/deploy-pages@v4
