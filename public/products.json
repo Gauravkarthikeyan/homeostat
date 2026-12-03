@@ -40,5 +40,11 @@
     "name": "Admin Server Test Widget",
     "price": 1.23,
     "emoji": "🧪"
+  },
+  {
+    "id": 8,
+    "name": "race car",
+    "price": 389,
+    "emoji": "🏎️"
   }
 ]
